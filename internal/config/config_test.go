@@ -163,6 +163,7 @@ func TestValidationProblems(t *testing.T) {
 		"[sandbox]\nmemory_mb = -1\n":                                                  "must be positive",
 		"[scope]\nmax_requests = -5\n":                                                 "cannot be negative",
 		"[fix]\nmax_attempts = -1\n":                                                   "max_attempts cannot be negative",
+		"offline = true\n[fix]\npr = true\n":                                           "cannot open a pull request",
 		"[model]\nprovider = \"ollama\"\nmodel = \"x\"\nmax_output_tokens = -1\n":      "max_output_tokens cannot be negative",
 	}
 	for body, want := range cases {

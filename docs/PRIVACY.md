@@ -95,11 +95,11 @@ Spackle does not upload this folder anywhere. With `--pr`, it pushes the fix bra
 
 ## External tools
 
-Spackle can use programs that are separate from it. They run locally with your privileges and have their own network behavior. Spackle cannot control what another program does once it runs, so in `--offline` mode it does not start the ones that need the network: Semgrep, osv-scanner and Trivy are skipped and listed as skipped in the report, a git URL target is refused instead of cloned, and a sandbox image that is not already on the machine is not pulled (the proof is reported as not run). gitleaks and hadolint work on local files and still run.
+Spackle can use programs that are separate from it. They run locally with your privileges and have their own network behavior. Spackle cannot control what another program does once it runs, so in `--offline` mode it does not start the ones that need the network: Semgrep, osv-scanner and Trivy are skipped and listed as skipped in the report, a git URL target is refused instead of cloned, `--pr` is refused (it would push a branch and call `gh`), and a sandbox image that is not already on the machine is not pulled (the proof is reported as not run). gitleaks and hadolint work on local files and still run.
 
 - **External scanners.** Semgrep, gitleaks, osv-scanner, Trivy and hadolint run when they are on your `PATH`. Some of them fetch rules or vulnerability databases themselves: Spackle runs Semgrep with `--config p/default` and `--metrics off`, so Semgrep downloads the `p/default` rule set from the Semgrep registry and sends no metrics about the scanned project (Semgrep's `--config auto` is not used: it needs metrics turned on). osv-scanner and Trivy look up vulnerability data. Check each scanner's own documentation for what it downloads and what it reports.
 - **Container images.** The sandbox uses the `golang`, `python` and `node` images named in config. An image that is not present locally is pulled on first use, which contacts the container registry. `spackle doctor` reports which images are present.
 - **Git.** A git URL target is cloned from its remote. `--pr` pushes a branch.
 - **The GitHub CLI.** `--pr` calls `gh` to open the pull request.
 
-For a run with no outside traffic: use `--offline`, scan a local directory, and pull the sandbox images in advance so proofs can still run.
+For a run with no outside traffic: use `--offline`, scan a local directory, do not use `--pr` (or `pr = true` in `[fix]`), and pull the sandbox images in advance so proofs can still run.

@@ -552,6 +552,9 @@ func (c Config) Validate() error {
 			add("[scope] host %q must be a plain host or host:port, with no scheme, path or wildcard", h)
 		}
 	}
+	if c.Offline && c.Fix.PR {
+		add("offline mode cannot open a pull request: --pr pushes a branch and calls gh, which would leave this machine; drop offline or pr")
+	}
 	return errors.Join(errs...)
 }
 
