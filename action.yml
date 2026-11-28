@@ -17,7 +17,7 @@ inputs:
     required: false
     default: latest
   fail-on:
-    description: Lowest severity that fails the job (critical, high, medium, low or never).
+    description: Lowest severity that fails the job (critical, high, medium, low or never). The step always passes this, so [output] fail_on in a committed spackle.toml is ignored here; fail-on-confidence does use the config file when empty.
     required: false
     default: high
   fail-on-confidence:
@@ -49,7 +49,7 @@ inputs:
     required: false
     default: ''
   budget-usd:
-    description: Hard cap on model spend for the run, in USD.
+    description: Hard cap on model spend for the run, in USD. Used only when provider is set; otherwise the config file's [budget] applies (default 5).
     required: false
     default: '2'
   fix:
