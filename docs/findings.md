@@ -14,6 +14,7 @@ Each run directory, `<state_dir>/runs/<run-id>/`, holds:
 | `findings/<id>/finding.json` | One finding, in the schema below |
 | `findings/<id>/poc/` | The proof of concept and `poc.json`, when one was run |
 | `findings/<id>/evidence/` | Output of every sandbox run for the finding |
+| `evidence/` | Output of sandbox runs that are not tied to one finding |
 | `findings/<id>/fix.patch` | The patch, when one was accepted |
 | `findings/<id>/review.md` | The reason, when the finding was dismissed |
 | `evidence/exchanges/` | Recorded requests and responses, for a running target |
@@ -192,7 +193,7 @@ Spackle computes the score. A model proposes a CVSS 4.0 vector and nothing else:
 
 The label is the CVSS 4.0 qualitative rating of the score, in lower case.
 
-Reports rank open findings first, then those with a patch available, then fixed, then dismissed. Within a group the order is severity label, score, confidence, then id.
+Reports rank open findings first, then those with a patch available, then fixed, then accepted, then dismissed. Within a group the order is severity label, score, confidence, then id.
 
 ## How a draft becomes a finding
 
