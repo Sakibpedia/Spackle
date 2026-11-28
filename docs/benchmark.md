@@ -78,6 +78,11 @@ spackle bench --corpus bench/corpus --out bench/results
 | `--budget-usd` | 5 | Spend cap for the whole benchmark, across all fixtures |
 | `--budget-tokens` | 2,000,000 | Token cap, applied to each fixture separately |
 | `--config` | `./spackle.toml` | Config file, for per-stage models and pricing |
+| `--exclude` | none | Glob of paths not to scan; repeatable and added to `[scan] exclude` |
+| `--fix` / `--no-fix` | off / off | Write and verify fixes, or find and explain only. `--no-fix` changes the verified-fix rate the benchmark reports |
+| `--max-findings` | unlimited | Report at most `n` findings, highest severity first |
+| `--offline` | off | Refuse any connection that would leave this machine |
+| `--allow-unpriced` | off | With `--yes`, run a model with no known price although a dollar cap is set; the cap is then not enforced |
 | `--yes` | off | Skip the confirmation before a paid run |
 
 To benchmark a model:

@@ -45,7 +45,7 @@ inputs:
     required: false
     default: ''
   base-url:
-    description: Endpoint for the openai-compatible provider.
+    description: Endpoint url (required for openai-compatible, optional for the other providers).
     required: false
     default: ''
   budget-usd:
@@ -264,3 +264,4 @@ runs:
           2) echo "::error::Spackle refused to run (bad arguments, configuration, or missing authorization). See the log above."; exit 2 ;;
           *) echo "::error::Spackle failed (exit ${CODE}). See the log above."; exit "${CODE:-3}" ;;
         esac
+

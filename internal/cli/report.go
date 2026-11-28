@@ -12,7 +12,7 @@ import (
 )
 
 func runReport(env Env, args []string) int {
-	fs := newFlagSet(env, "report", "<run-id>", "Render a stored run in any format.\nThe report is rebuilt from the run's ledger alone, so it is the same every time.\nThe run id may be a unique prefix, or \"latest\".")
+	fs := newFlagSet(env, "report", "[run-id]", "Render a stored run in any format.\nThe report is rebuilt from the run's ledger alone, so it is the same every time.\nThe run id may be a unique prefix, or \"latest\" (the default).")
 	var g globalFlags
 	g.registerGroups(fs, flagsConfig|flagsOutput)
 	var only listFlag
@@ -113,3 +113,5 @@ func onlyFindings(run report.Run, ids []string) (report.Run, error) {
 	run.Findings = kept
 	return run, nil
 }
+
+
